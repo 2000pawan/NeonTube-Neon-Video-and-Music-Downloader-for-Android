@@ -55,7 +55,7 @@ Other features:
 1. Install Android Studio and Python 3.12.
 2. Open the project folder and wait for Gradle sync to finish.
 3. Select **Build → Build APK(s)** (or **Generate APKs**).
-4. Find the file at `app/build/outputs/apk/debug/app-debug.apk`.
+4. Find the file at `NeonTube.apk`.
 
 ### Download a video or song
 1. Install and open the app.
