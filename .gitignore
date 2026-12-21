@@ -1,0 +1,48 @@
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+.navigation/
+captures/
+
+# Android app generated files
+app/build/
+#*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local SDK configuration
+local.properties
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
