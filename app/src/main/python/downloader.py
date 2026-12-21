@@ -1,6 +1,7 @@
-import json, os, threading
+import json, re, os, threading
 from yt_dlp import YoutubeDL
 
+ONE_VIDEO = re.compile(r"https?://(?:(?:www\.|m\.|music\.)?youtube\.com/(?:watch\?(?:[^\s#]*&)?v=|shorts/|live/)|youtu\.be/)[\w-]{11}(?:[?&#][^\s]*)?")
 _lock = threading.Lock()
 _cancel = threading.Event()
 STATE = {"busy": False, "percent": 0, "title": "", "message": "Paste a link to begin"}
@@ -34,8 +35,8 @@ def _hook(d):
 
 def run(url, kind, quality, folder, js=""):
     """Download and return file paths, one per line (video then audio for video)."""
-    if not url.startswith(("https://", "http://")):
-        raise ValueError("Enter a full link starting with https://")
+    if not ONE_VIDEO.fullmatch(url) or re.search(r"[?&]list=|.https?://", url):
+        raise ValueError("Paste one YouTube video link. Playlists, channels and multiple links are not allowed.")
     h = f"[height<={int(quality)}]"
     name = "%(title).150B [%(id)s]" + (".f%(format_id)s" if kind == "video" else "")
     fmt = ("ba[ext=m4a]/ba/18/b" if kind == "audio" else
