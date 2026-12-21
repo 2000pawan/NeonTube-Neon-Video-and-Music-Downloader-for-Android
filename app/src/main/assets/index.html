@@ -53,7 +53,7 @@
         <article><p>I am Pawan Yadav, based in Noida, Uttar Pradesh. I did my B.Tech in Shimla and my master’s at Gautam Buddha University (GBU), Greater Noida. I love coding and I am curious about exploring space.</p></article>
         <article><h3>Cricket</h3><p>I like playing cricket as much as watching it. My idols are MS Dhoni and Mitchell Starc.</p></article>
         <article><h3>Coding and space</h3><p>Building things with code is what I enjoy, and space is what I want to keep exploring.</p></article>
-        <article><h3>My love </h3>
+        <article><h3>My love</h3>
             <p>“Voyager 1 is so far away, and so are you. Still, I keep listening for your signal.”</p>
             <p>“Some stars are too far to touch, never too far to love.”</p>
             <p>“Distance is only space, and I have always loved exploring space.”</p>
@@ -79,7 +79,7 @@
         </nav>
         <p>© All rights reserved by Pawan Yadav</p>
     </footer></main><script>
-    const $=id=>document.getElementById(id);let kind="video";
+    const $=id=>document.getElementById(id);let kind="video",wasBusy=false;
     const api=()=>window.Android||window.pywebview&&window.pywebview.api;
     for(const k of["video","audio"])$(k).onclick=()=>{kind=k;document.body.className=k;$("video").className=k=="video"?"on":"";$("audio").className=k=="audio"?"on":"";$("q").hidden=k=="audio"};
     if(window.Android)$("folder").hidden=true;
@@ -90,15 +90,17 @@
     setInterval(async()=>{if(!api())return;const s=JSON.parse(await api().status());
     $("ring").style.setProperty("--p",s.percent);$("pct").textContent=s.percent+"%";
     $("title").textContent=s.title;$("msg").textContent=s.message;
+    if(wasBusy&&!s.busy&&s.message.startsWith("Saved"))$("url").value="";wasBusy=s.busy;
     $("go").disabled=s.busy;$("stop").disabled=!s.busy},500);
     for(const b of document.querySelectorAll("#tabs button"))b.onclick=()=>{for(const x of document.querySelectorAll("#tabs button")){x.classList.toggle("on",x==b);$(x.dataset.p).hidden=x!=b}scrollTo(0,0)};
+    const MAIL_KEY="d3bf18a6-be7d-4a93-87d0-f1281b79a4bd";
     $("send").onclick=async()=>{const [name,mobile,email,message]=["cn","cm","ce","ct"].map(i=>$(i).value.trim());
     if(!name||!/^\+?[\d\s-]{7,15}$/.test(mobile)||!/^\S+@\S+\.\S+$/.test(email)||!message){$("cs").textContent="Fill in your name, a valid mobile number, email and message.";return}
     $("send").disabled=true;$("cs").textContent="Sending…";
-    try{const r=await fetch("https://formsubmit.co/ajax/yaduvanshi2000pawan@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name,mobile,email,message,_subject:"NeonTube message from "+name})});
-    const j=await r.json();if(String(j.success)!="true")throw new Error(j.message);
-    $("cs").textContent="Message sent.";$("ct").value=""}
-    catch(e){$("cs").textContent="Not sent. ";const a=document.createElement("a");a.className="btn";a.textContent="Send with your email app";
+    try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:MAIL_KEY,subject:"NeonTube message from "+name,name,mobile,email,message})});
+    const j=await r.json();if(!j.success)throw new Error(j.message||j.body&&j.body.message);
+    $("cs").textContent="Message sent.";for(const i of["cn","cm","ce","ct"])$(i).value=""}
+    catch(e){$("cs").textContent="Not sent: "+e.message+" ";const a=document.createElement("a");a.className="btn";a.textContent="Send with your email app";
     a.href="mailto:yaduvanshi2000pawan@gmail.com?subject=NeonTube message&body="+encodeURIComponent(message+"\n\n"+name+", "+mobile+", "+email);$("cs").append(a)}
     $("send").disabled=false};
 </script></body></html>
