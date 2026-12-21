@@ -12,7 +12,7 @@ captures/
 
 # Android app generated files
 app/build/
-*.apk
+#*.apk
 *.aab
 *.ap_
 *.dex
