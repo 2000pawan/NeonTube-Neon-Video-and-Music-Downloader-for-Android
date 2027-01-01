@@ -1,7 +1,39 @@
 # README: NeonTube – Video and Music Downloader for Android
 
+**[⬇️ Download NeonTube.apk (v2.0.0)](https://github.com/2000pawan/NeonTube-Neon-Video-and-Music-Downloader-for-Android/releases/download/v2.0.0/NeonTube.apk)** · Android 10 or newer
+
 ## Project Overview
 NeonTube is an Android app that downloads video, music or files from a link: YouTube, Instagram, X, Facebook and other sites supported by yt-dlp. It has a neon-themed interface with a live progress ring, plus About me and Contact me pages.
+
+## Screenshots
+
+| Video | Music | Other |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/video.png" alt="Video" width="240"> | <img src="docs/screenshots/music.png" alt="Music" width="240"> | <img src="docs/screenshots/other.png" alt="Other" width="240"> |
+
+| Downloading | Success |
+| :---: | :---: |
+| <img src="docs/screenshots/downloading.png" alt="Downloading" width="240"> | <img src="docs/screenshots/success.png" alt="Success" width="240"> |
+
+*Screenshots show the app's interface rendered in a browser with sample data.*
+
+## What It Does
+
+| Tab | What you get | Example links |
+| --- | --- | --- |
+| **Video** | The video as MP4 where the site offers it, in your chosen quality | YouTube, Instagram, X, Facebook |
+| **Music** | Only the sound, usually M4A | A song or any video with sound |
+| **Other** | The file as it is | Image, PDF, ZIP, APK, MP3 |
+
+## How It Works
+
+1. You paste or share a link. The app picks the link out of any extra text.
+2. yt-dlp reads the link and chooses the best format for your phone. For **Other**, a direct file is downloaded as it is.
+3. If no video is found, the app searches the page's code for a video link.
+4. If that also fails, the page opens inside the app. Play the video, then tap **Download this video**. This step is not used for Instagram.
+5. Large files download in up to 8 parallel parts when the server allows it.
+6. Android joins separate video and audio, or keeps only the sound for **Music**, when the format allows it.
+7. The file is saved to `Downloads/NeonTube`, and the screen resets after 5 seconds.
 
 ## Problem Statement
 Saving your own or permitted content for offline use often means using separate tools for video and music, many with cluttered screens. NeonTube brings both into one simple app.
@@ -53,21 +85,27 @@ Other features:
 * **Libraries:** yt-dlp 2026.12.12, yt-dlp-ejs 0.9.0, QuickJS-ng 0.18.0
 * **Build tools:** Android Studio, Gradle 8.9, Android Gradle Plugin 8.7.3, Chaquopy 16.1.0, Python 3.12
 * **Requirements:** Android 10 or newer (arm64-v8a or x86_64)
-* **Email service:** FormSubmit
+* **Email service:** Web3Forms
 
-## How to Use
+## How to Download and Use
 
-### Build the APK
+### Install the app
+1. On your Android phone, download [NeonTube.apk](https://github.com/2000pawan/NeonTube-Neon-Video-and-Music-Downloader-for-Android/releases/download/v2.0.0/NeonTube.apk).
+2. Open the file. If Android asks, allow your browser to install unknown apps.
+3. Tap **Install**, then open NeonTube.
+
+### Download a video, song or file
+1. Copy a link, or use **Share** in another app and choose NeonTube.
+2. Choose **Video**, **Music** or **Other**.
+3. For video, choose the quality.
+4. Tap **Download**.
+5. Find the file in `Downloads/NeonTube`.
+
+### Build from source
 1. Install Android Studio and Python 3.12.
 2. Open the project folder and wait for Gradle sync to finish.
 3. Select **Build → Build APK(s)** (or **Generate APKs**).
-4. Find the file at NeonTube.apk.
-
-### Download a video or song
-1. Install and open the app.
-2. Paste a link.
-3. Choose **Video**, **Music** or **Other**.
-4. Tap **Download**.
+4. Find the APK inside `app/build/outputs/apk/`.
 
 ## Responsible Use
 Download only content that you own or have permission to save. Follow copyright law and the terms of the platform.
