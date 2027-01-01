@@ -1,7 +1,7 @@
 # README: NeonTube – Video and Music Downloader for Android
 
 ## Project Overview
-NeonTube is an Android app that downloads video or music from a YouTube link. It has a neon-themed interface with a live progress ring, plus About me and Contact me pages.
+NeonTube is an Android app that downloads video, music or files from a link: YouTube, Instagram, X, Facebook and other sites supported by yt-dlp. It has a neon-themed interface with a live progress ring, plus About me and Contact me pages.
 
 ## Problem Statement
 Saving your own or permitted content for offline use often means using separate tools for video and music, many with cluttered screens. NeonTube brings both into one simple app.
@@ -9,13 +9,16 @@ Saving your own or permitted content for offline use often means using separate 
 ## Inputs and Features
 The app uses the following inputs:
 
-* **Link:** the video or music URL (it can also be shared from the YouTube app)
-* **Type:** Video (MP4) or Music (M4A)
+* **Link:** the video or music URL (it can also be shared from other apps; extra text around the link is ignored)
+* **Type:** Video (MP4), Music (usually M4A) or Other (any direct file link)
 * **Quality:** up to 360p, 480p, 720p or 1080p for video
 
 Other features:
 
 * Progress ring and cancel button
+* Large files download in up to 8 parallel parts when the server allows it
+* For unknown sites, the app searches the page for the video; if needed it opens the page so you can play it and tap **Download this video**
+* The screen resets 5 seconds after success or failure
 * Files saved to `Downloads/NeonTube`
 * Animated About me page with experience, research paper and projects
 * Contact form that sends messages by email
@@ -31,9 +34,12 @@ Other features:
 
 ## Limitations
 
-* Video quality depends on the compatible formats YouTube offers for each link.
-* Playlists are not downloaded; only one item at a time.
-* YouTube changes often, so yt-dlp may need updating and the app rebuilding.
+* Video quality depends on the compatible formats each site offers.
+* Private posts and posts that need a login cannot be downloaded.
+* WhatsApp videos have no public link, so they cannot be downloaded.
+* Copy-protected (DRM) services such as Netflix are not supported.
+* One item per link: from a playlist or a multi-video post, only the first is saved.
+* Sites change often, so yt-dlp may need updating and the app rebuilding.
 
 ## Benefits and Future Use
 
@@ -60,7 +66,7 @@ Other features:
 ### Download a video or song
 1. Install and open the app.
 2. Paste a link.
-3. Choose **Video** or **Music**.
+3. Choose **Video**, **Music** or **Other**.
 4. Tap **Download**.
 
 ## Responsible Use

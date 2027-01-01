@@ -3,6 +3,7 @@
     <title>NeonTube</title><style>
         :root{--c:#18e7ff;--bg:#12082b;--card:#1d0f42;--t:#f1ecff;--m:#a99ccf}
         body.audio{--c:#ff3df2}
+        body.file{--c:#5dff9b}
         *{box-sizing:border-box}
         body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(circle at 50% 22%,#2b1465,var(--bg) 65%);color:var(--t);font:15px/1.5 "Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
         main{width:100%;max-width:460px;text-align:center}
@@ -41,8 +42,9 @@
     <div class="row" id="tabs"><button data-p="home" class="on">Home</button><button data-p="about">About me</button><button data-p="contact">Contact me</button></div>
     <section id="home">
         <div class="ring" id="ring"><b id="pct">0%</b></div>
-        <input id="url" type="url" placeholder="Paste a video or music link" aria-label="Link">
-        <div class="row"><button id="video" class="on">Video (MP4)</button><button id="audio">Music</button></div>
+        <input id="url" type="text" inputmode="url" placeholder="Paste any video or music link" aria-label="Link">
+        <div class="row"><button id="video" class="on">Video (MP4)</button><button id="audio">Music</button><button id="file">Other</button></div>
+        <p id="hint">Videos from YouTube, Instagram, X, Facebook and many other sites</p>
         <select id="q" aria-label="Video quality"><option value="1080">Up to 1080p</option><option value="720" selected>Up to 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option></select>
         <button id="folder">Choose save folder</button>
         <button id="go">Download</button>
@@ -79,28 +81,32 @@
         </nav>
         <p>© All rights reserved by Pawan Yadav</p>
     </footer></main><script>
-    const $=id=>document.getElementById(id);let kind="video",wasBusy=false;
+    const $=id=>document.getElementById(id);let kind="video",shown=false,typed=false,mailTimer;
+    $("url").oninput=()=>typed=true;
     const api=()=>window.Android||window.pywebview&&window.pywebview.api;
-    for(const k of["video","audio"])$(k).onclick=()=>{kind=k;document.body.className=k;$("video").className=k=="video"?"on":"";$("audio").className=k=="audio"?"on":"";$("q").hidden=k=="audio"};
+    const HINT={video:"Videos from YouTube, Instagram, X, Facebook and many other sites",audio:"Save only the sound from a video or music link",file:"Any other link: image, PDF, ZIP, APK or other file"};
+    for(const k in HINT)$(k).onclick=()=>{kind=k;document.body.className=k;for(const j in HINT)$(j).className=j==k?"on":"";$("q").hidden=k!="video";$("hint").textContent=HINT[k];$("url").placeholder=k=="file"?"Paste any file link":"Paste any video or music link"};
     if(window.Android)$("folder").hidden=true;
     $("folder").onclick=async()=>{const f=await api().folder();if(f)$("folder").textContent="Save to: "+f};
-    $("go").onclick=()=>api()&&api().start($("url").value.trim(),kind,$("q").value);
+    $("go").onclick=()=>api()&&(typed=false,api().start($("url").value.trim(),kind,$("q").value));
     $("stop").onclick=()=>api()&&api().cancel();
-    function setUrl(u){$("url").value=u}
+    function setUrl(u){$("url").value=u;typed=true}
     setInterval(async()=>{if(!api())return;const s=JSON.parse(await api().status());
     $("ring").style.setProperty("--p",s.percent);$("pct").textContent=s.percent+"%";
     $("title").textContent=s.title;$("msg").textContent=s.message;
-    if(wasBusy&&!s.busy&&s.message.startsWith("Saved"))$("url").value="";wasBusy=s.busy;
+    const idle=s.message==="Paste a link to begin";
+    if(shown&&idle&&!s.busy&&!typed)$("url").value="";shown=!idle;
     $("go").disabled=s.busy;$("stop").disabled=!s.busy},500);
     for(const b of document.querySelectorAll("#tabs button"))b.onclick=()=>{for(const x of document.querySelectorAll("#tabs button")){x.classList.toggle("on",x==b);$(x.dataset.p).hidden=x!=b}scrollTo(0,0)};
     const MAIL_KEY="d3bf18a6-be7d-4a93-87d0-f1281b79a4bd";
-    $("send").onclick=async()=>{const [name,mobile,email,message]=["cn","cm","ce","ct"].map(i=>$(i).value.trim());
-    if(!name||!/^\+?[\d\s-]{7,15}$/.test(mobile)||!/^\S+@\S+\.\S+$/.test(email)||!message){$("cs").textContent="Fill in your name, a valid mobile number, email and message.";return}
+    const resetMail=all=>{clearTimeout(mailTimer);mailTimer=setTimeout(()=>{$("cs").textContent="";if(all)for(const i of["cn","cm","ce","ct"])$(i).value=""},5000)};
+    $("send").onclick=async()=>{clearTimeout(mailTimer);const [name,mobile,email,message]=["cn","cm","ce","ct"].map(i=>$(i).value.trim());
+    if(!name||!/^\+?[\d\s-]{7,15}$/.test(mobile)||!/^\S+@\S+\.\S+$/.test(email)||!message){$("cs").textContent="Fill in your name, a valid mobile number, email and message.";resetMail(false);return}
     $("send").disabled=true;$("cs").textContent="Sending…";
     try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:MAIL_KEY,subject:"NeonTube message from "+name,name,mobile,email,message})});
     const j=await r.json();if(!j.success)throw new Error(j.message||j.body&&j.body.message);
     $("cs").textContent="Message sent.";for(const i of["cn","cm","ce","ct"])$(i).value=""}
     catch(e){$("cs").textContent="Not sent: "+e.message+" ";const a=document.createElement("a");a.className="btn";a.textContent="Send with your email app";
     a.href="mailto:yaduvanshi2000pawan@gmail.com?subject=NeonTube message&body="+encodeURIComponent(message+"\n\n"+name+", "+mobile+", "+email);$("cs").append(a)}
-    $("send").disabled=false};
-</script></body></html>
+    $("send").disabled=false;resetMail(true)};
+</script></body></html>
